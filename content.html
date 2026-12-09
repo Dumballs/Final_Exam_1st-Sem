@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student guide to strong passwords and multi-factor authentication (MFA).">
+<title>Passwords and MFA | Password Security and MFA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Password Security &amp; MFA</a>
+<nav aria-label="Main navigation"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="content.html" aria-current="page">Passwords &amp; MFA</a></li>
+<li><a href="resources.html">Tips &amp; References</a></li>
+</ul></nav></div></header>
+<main id="main" class="wrap">
+<h1>Passwords and multi-factor authentication</h1>
+<p>This page explains how passwords fail, how to build better ones, and how MFA protects you when a password is stolen anyway.</p>
+
+<section id="threats">
+<h2>How passwords get compromised</h2>
+<div class="grid">
+<article class="card"><h3>Guessing</h3><p>Attackers try common passwords (dictionary attacks) or every possible combination (brute force). Short and predictable passwords fall first.</p></article>
+<article class="card"><h3>Credential stuffing</h3><p>Passwords leaked from one breached site are tried automatically on many other sites. Reusing a password makes one breach affect every account.</p></article>
+<article class="card"><h3>Phishing</h3><p>A fake login page or message tricks you into typing your password. Even a strong password is useless if you hand it over.</p></article>
+<article class="card"><h3>Malware and shoulder surfing</h3><p>Keyloggers record what you type, and people nearby can watch you type on shared or public computers.</p></article>
+</div>
+</section>
+
+<section id="strong">
+<h2>Building a strong password</h2>
+<p>Current guidance from NIST puts length and uniqueness ahead of complicated symbols. A long passphrase of random words is easier to remember and harder to crack than a short password full of substitutions.</p>
+<ul>
+<li><strong>Make it long.</strong> Aim for 14 characters or more.</li>
+<li><strong>Make it unique.</strong> Use a different password for every account, especially email.</li>
+<li><strong>Make it unpredictable.</strong> Avoid names, birthdays, keyboard patterns and common words with <code>@</code> or <code>0</code> swapped in.</li>
+<li><strong>Change it when needed,</strong> such as after a breach or suspected compromise, rather than on a fixed schedule.</li>
+</ul>
+<div class="table-scroll">
+<table>
+<caption>Sample passwords compared (examples only, never reuse them)</caption>
+<thead><tr><th scope="col">Sample</th><th scope="col">Rating</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td><code>Password123!</code></td><td>Weak</td><td>One of the most common patterns; found in attacker word lists.</td></tr>
+<tr><td><code>Juan2005</code></td><td>Weak</td><td>Based on personal information that others can find.</td></tr>
+<tr><td><code>P@ssw0rd!</code></td><td>Weak</td><td>Predictable substitutions are built into cracking tools.</td></tr>
+<tr><td><code>teapot-quiet-marble-sunrise</code></td><td>Strong</td><td>Four random words, long and memorable. Add a fifth word for important accounts.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="managers">
+<h2>Use a password manager</h2>
+<p>Nobody can remember dozens of unique passwords. A password manager stores them in an encrypted vault protected by one strong master passphrase, generates random passwords, and fills them in only on the correct website, which also helps you notice fake login pages. Options include built-in browser or phone managers and dedicated apps. Protect the manager itself with MFA.</p>
+</section>
+
+<section id="mfa">
+<h2>What is multi-factor authentication?</h2>
+<p>MFA requires two or more different kinds of proof before you can sign in. A stolen password alone is no longer enough.</p>
+<div class="grid">
+<article class="card"><h3>Something you know</h3><p>A password, PIN or passphrase.</p></article>
+<article class="card"><h3>Something you have</h3><p>Your phone, an authenticator app, or a security key.</p></article>
+<article class="card"><h3>Something you are</h3><p>A fingerprint or face scan, usually used to unlock a device or passkey.</p></article>
+</div>
+<figure>
+<img src="images/mfa-layers.svg" alt="Flow diagram: Step 1 password, Step 2 code, app or key, then access granted" width="640" height="200">
+<figcaption>MFA adds a second step between the password and the account. Illustration created by the group.</figcaption>
+</figure>
+
+<h3>Comparing MFA methods</h3>
+<div class="table-scroll">
+<table>
+<caption>Common MFA methods from good to best</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">Strengths and limits</th></tr></thead>
+<tbody>
+<tr><td>SMS text code</td><td>A code is texted to your phone.</td><td>Easy and better than no MFA, but codes can be intercepted or phished, and phone numbers can be hijacked (SIM swapping).</td></tr>
+<tr><td>Authenticator app</td><td>An app creates a code that changes every 30 seconds or so.</td><td>Stronger than SMS and works offline. Codes can still be phished if you type them into a fake site.</td></tr>
+<tr><td>Push approval</td><td>You tap Approve on a prompt from the app.</td><td>Convenient, but vulnerable to approval spam (see below). Number matching helps.</td></tr>
+<tr><td>Security key or passkey</td><td>Your device or a hardware key proves your identity cryptographically.</td><td>Strongest option. Resistant to phishing because it only works on the real website.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="limits">
+<h2>MFA is strong, not magic</h2>
+<div class="callout">
+<p><strong>MFA fatigue attack:</strong> an attacker who already has your password repeatedly triggers approval prompts, hoping you tap Approve just to make them stop. If you get a prompt you did not start, deny it and change your password right away.</p>
+</div>
+<p>Attackers may also pose as technical support and ask you to read out a code. No legitimate service will ask for your one-time code. Treat it like a password.</p>
+</section>
+
+<section id="passkeys">
+<h2>Passkeys: the next step</h2>
+<p>A passkey replaces the password with a cryptographic key stored on your device and unlocked with your fingerprint, face or device PIN. There is no secret to type, so there is nothing to phish or leak from a website. Many major services now support passkeys, so enable them where offered.</p>
+<p>Continue to the <a href="resources.html">checklist and references</a>.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><strong>IS/IT 111 Final Project:</strong> Password Security and Multi-Factor Authentication (Topic 8)</p>
+<p> Section: BSIS 1C | Members: Jeave Opaw, Kuya Kent, Dodong Matt</p>
+<p>Educational use only. All passwords shown are samples. <a href="resources.html#references">References</a></p>
+</div></footer>
+</body>
+</html>
